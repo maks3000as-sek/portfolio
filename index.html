@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим — Portfolio 2.0 | AI-разработчик</title>
+    <style>
+        :root {
+            --bg-body: #f5f7f5;
+            --bg-card: #ffffff;
+            --bg-header: #2f4f3e;
+            --text-primary: #1e2b24;
+            --text-secondary: #3a4f43;
+            --text-muted: #6b7f72;
+            --accent: #4c7a5e;
+            --accent-light: #6f9b7f;
+            --accent-hover: #3a634b;
+            --border: #d0dbd3;
+            --shadow: 0 8px 24px rgba(47, 79, 62, 0.08);
+            --shadow-hover: 0 14px 32px rgba(47, 79, 62, 0.16);
+            --btn-text: #ffffff;
+            --btn-bg: #4c7a5e;
+            --btn-hover: #3a634b;
+            --chip-bg: #e8f0ea;
+            --chip-text: #2f4f3e;
+            --icon-bg: #dfeae3;
+            --card-hover-bg: #fafcfa;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-theme {
+            --bg-body: #1a201c;
+            --bg-card: #242b26;
+            --bg-header: #1e2b24;
+            --text-primary: #e8f0ea;
+            --text-secondary: #c0d0c6;
+            --text-muted: #8fa396;
+            --accent: #6f9b7f;
+            --accent-light: #8fb8a0;
+            --accent-hover: #5d856d;
+            --border: #3a4f43;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.5);
+            --btn-text: #1a201c;
+            --btn-bg: #6f9b7f;
+            --btn-hover: #5d856d;
+            --chip-bg: #2f3d33;
+            --chip-text: #c0d0c6;
+            --icon-bg: #2f3d33;
+            --card-hover-bg: #29312b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color var(--transition), color var(--transition);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== ШАПКА ===== */
+        header {
+            background-color: var(--bg-header);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+            transition: background-color var(--transition);
+        }
+
+        .header-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .logo span {
+            color: var(--accent-light);
+            font-weight: 500;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-nav a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all var(--transition);
+        }
+
+        .main-nav a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--accent-light);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .theme-toggle {
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: all var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+        .hero {
+            padding: 72px 0 56px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-body) 0%, var(--chip-bg) 100%);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: var(--icon-bg);
+            color: var(--chip-text);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .hero .subtitle {
+            font-size: 1.25rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero .description {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            max-width: 660px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(150px, 230px));
+            justify-content: center;
+            gap: 16px;
+            margin: 0 auto 28px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-num {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.25;
+        }
+
+        .stat-label {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid var(--accent);
+            transition: all var(--transition);
+        }
+
+        .hero-btn.primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .hero-btn.secondary {
+            background: transparent;
+            color: var(--text-primary);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .secret-message {
+            display: none;
+            margin: 18px auto 0;
+            max-width: 540px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: var(--chip-bg);
+            border: 1px solid var(--accent);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .secret-message.show {
+            display: block;
+            animation: pop 0.35s ease;
+        }
+
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== СЕКЦИИ И КАРТОЧКИ ===== */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 40px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 18px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            transition: all var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background-color: var(--card-hover-bg);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+            display: inline-block;
+            background-color: var(--icon-bg);
+            color: var(--chip-text);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-weight: 700;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 12px;
+        }
+
+        /* ===== НАВЫКИ ===== */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .skill-chip {
+            background-color: var(--chip-bg);
+            color: var(--chip-text);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .skill-chip:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .skill-bars {
+            display: grid;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .skill-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .skill-track {
+            height: 10px;
+            background: var(--chip-bg);
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .skill-fill {
+            width: 0;
+            height: 100%;
+            background: var(--accent);
+            border-radius: inherit;
+            transition: width 1.1s ease;
+        }
+
+        /* ===== ПРОЕКТЫ (5 КАРТОЧЕК) ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+        }
+
+        .project-card {
+            background-color: var(--bg-card);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .project-shots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .project-shots.single {
+            grid-template-columns: 1fr;
+        }
+
+        .project-shot-btn {
+            padding: 0;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--chip-bg);
+            cursor: pointer;
+            display: block;
+            transition: transform var(--transition), border-color var(--transition);
+        }
+
+        .project-shot-btn:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .project-shot-btn img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+
+        .project-card h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 10px;
+        }
+
+        .project-meta {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .project-meta strong {
+            color: var(--text-primary);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 14px;
+        }
+
+        .project-tag {
+            background-color: var(--chip-bg);
+            color: var(--chip-text);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            border: 1px solid var(--border);
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+
+        .project-actions a,
+        .project-actions button.demo-btn,
+        .project-actions button.code-btn {
+            text-decoration: none;
+            color: var(--accent);
+            background: transparent;
+            border: 1px solid var(--accent);
+            border-radius: 9px;
+            padding: 7px 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all var(--transition);
+        }
+
+        .project-actions a:hover,
+        .project-actions button.demo-btn:hover,
+        .project-actions button.code-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ДЛЯ СКРИНШОТОВ, ВИДЕО И КОДА ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.84);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            position: relative;
+            max-width: 920px;
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .modal-box img,
+        .modal-box video {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+            background: #000000;
+        }
+
+        .code-pre {
+            max-height: 68vh;
+            overflow: auto;
+            background: #141916;
+            color: #e8f0ea;
+            padding: 16px;
+            border-radius: 10px;
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            white-space: pre;
+            border: 1px solid var(--border);
+        }
+
+        .modal-caption {
+            margin-top: 12px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .modal-close,
+        .modal-copy {
+            border: none;
+            background: var(--accent);
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 6px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .modal-copy {
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            border: 1px solid var(--border);
+        }
+
+        /* ===== МОЙ ПУТЬ ===== */
+        .timeline {
+            position: relative;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 24px 54px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 9px;
+            top: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 4px solid var(--bg-body);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+
+        .timeline-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-date {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 0.82rem;
+            margin-bottom: 4px;
+        }
+
+        /* ===== ЦЕЛИ ===== */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .goal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .goal-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            margin: 10px 0;
+        }
+
+        .goal-check input {
+            width: 19px;
+            height: 19px;
+            accent-color: var(--accent);
+            margin-top: 3px;
+        }
+
+        .goal-check input:checked + span {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .progress-box {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 14px;
+            background: var(--chip-bg);
+            border: 1px solid var(--border);
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .now-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .now-list span {
+            padding: 8px 13px;
+            border-radius: 10px;
+            background: var(--icon-bg);
+            color: var(--chip-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ===== ССЫЛКИ И КОНТАКТЫ ===== */
+        .contacts-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        /* ===== ПОДВАЛ И КНОПКА ВВЕРХ ===== */
+        footer {
+            background-color: var(--bg-header);
+            color: #c0d0c6;
+            text-align: center;
+            padding: 28px 0;
+            font-size: 0.94rem;
+        }
+
+        footer .footer-accent {
+            color: var(--accent-light);
+            font-weight: 600;
+        }
+
+        .visit-counter {
+            margin-top: 10px;
+            font-size: 0.84rem;
+            opacity: 0.85;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background-color: var(--accent);
+            color: #ffffff;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .scroll-top.visible {
+            display: flex;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .menu-toggle { display: block; }
+            .main-nav {
+                display: none;
+                position: absolute;
+                top: calc(100% + 10px);
+                left: 0;
+                right: 0;
+                background: var(--bg-header);
+                padding: 10px;
+                border-radius: 14px;
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .main-nav.open { display: flex; }
+            .timeline::before { left: 13px; }
+            .timeline-item { padding-left: 42px; }
+            .timeline-dot { left: 4px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header>
+        <div class="container header-inner">
+            <div class="logo" id="secretLogo" title="Нажми на ⚡ 5 раз">
+                ⚡ Максим <span>| Portfolio 2.0</span>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+
+            <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+                <a href="#about">Обо мне</a>
+                <a href="#skills">Навыки</a>
+                <a href="#projects">Проекты</a>
+                <a href="#journey">Мой путь</a>
+                <a href="#goals">Цели</a>
+                <a href="#contacts">Ссылки</a>
+            </nav>
+
+            <button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+                <span id="themeIcon">🌙</span>
+                <span id="themeText">Тёмная тема</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== 01. ГЛАВНЫЙ ЭКРАН ===== -->
+    <section class="hero" id="top">
+        <div class="container">
+            <span class="hero-tag">AI LEVEL UP · PORTFOLIO 2.0</span>
+            <h1>Максим</h1>
+            <p class="subtitle">Начинающий разработчик · Веб, Python, боты и AI Coding</p>
+            <p class="description">
+                Создаю сайты, браузерные игры, Telegram-ботов и приложения с использованием кода и ИИ.
+                Превратил свой первый учебный сайт в публичное портфолио с пятью проектами.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-box">
+                    <div class="stat-num">5</div>
+                    <div class="stat-label">Проектов за семестр</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">HTML · CSS · JS · Python</div>
+                    <div class="stat-label">Основные технологии</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num">GitHub Pages</div>
+                    <div class="stat-label">Публикация в сети</div>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a class="hero-btn primary" href="#projects">Смотреть 5 проектов</a>
+                <a class="hero-btn secondary" href="#contacts">GitHub и контакты</a>
+            </div>
+
+            <div class="secret-message" id="secretMessage">
+                ⚡ Секретный режим открыт: проверять код и понимать логику — главный навык в разработке с ИИ.
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 02. ОБО МНЕ ===== -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Обо мне</h2>
+            <p class="section-subtitle">Кто я, чему учусь и какие задачи решаю в разработке</p>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🎓</div>
+                    <h3>Обучение и AI Coding</h3>
+                    <p>
+                        Учусь в курсе AI Level UP и осваиваю разработку с применением AI-инструментов.
+                        Формулирую чёткие задачи, проверяю ответы модели, исправляю ошибки и дорабатываю код самостоятельно.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💻</div>
+                    <h3>Веб, логика и данные</h3>
+                    <p>
+                        Практикуюсь в вёрстке на HTML и CSS, интерактивности на JavaScript, сохранении данных в JSON и localStorage,
+                        а также в создании ботов и работе с API и базами данных.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Подход к работе</h3>
+                    <p>
+                        Стараюсь доводить каждую работу до понятного результата: тестировать поведение на разных экранах,
+                        проверять ссылки и держать код и документацию в порядке.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 03. МОИ НАВЫКИ ===== -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Мои навыки</h2>
+            <p class="section-subtitle">Инструменты и технологии, которые использовал в практических работах</p>
+
+            <div class="skills-container">
+                <span class="skill-chip">HTML5</span>
+                <span class="skill-chip">CSS3</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">JSON &amp; localStorage</span>
+                <span class="skill-chip">Python 3</span>
+                <span class="skill-chip">Streamlit</span>
+                <span class="skill-chip">REST &amp; TMDB API</span>
+                <span class="skill-chip">Google Apps Script &amp; Sheets</span>
+                <span class="skill-chip">Telegram Bot API</span>
+                <span class="skill-chip">Git &amp; GitHub Pages</span>
+                <span class="skill-chip">AI coding assistant</span>
+            </div>
+
+            <div class="card reveal">
+                <h3>Уровень владения на конец семестра</h3>
+                <div class="skill-bars">
+                    <div>
+                        <div class="skill-meta"><span>HTML &amp; CSS (структура, темы, адаптив)</span><span>85%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="skill-meta"><span>JavaScript (события, функции, localStorage)</span><span>65%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+                    </div>
+                    <div>
+                        <div class="skill-meta"><span>Python, Streamlit, Apps Script и Telegram Bot API</span><span>65%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+                    </div>
+                    <div>
+                        <div class="skill-meta"><span>Внешние API (TMDB) и работа с AI-ассистентом</span><span>70%</span></div>
+                        <div class="skill-track"><div class="skill-fill" data-width="70%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 04. МОИ ПРОЕКТЫ (5 КАРТОЧЕК) ===== -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Мои проекты</h2>
+            <p class="section-subtitle">Пять работ семестра — нажми на скриншот, «Запустить демо» или «Исходный код»</p>
+
+            <div class="projects-grid">
+                <!-- 01 -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="project-shots">
+                            <button type="button" class="project-shot-btn" data-caption="Скриншот первого сайта: главный экран">
+                                <img class="auto-shot" data-candidates="shot1.png,shot1.jpg,shot1.jpeg,shot1.webp" alt="Скриншот первого сайта — главный экран">
+                            </button>
+                            <button type="button" class="project-shot-btn" data-caption="Скриншот первого сайта: блок целей и достижений">
+                                <img class="auto-shot" data-candidates="shot2.png,shot2.jpg,shot2.jpeg,shot2.webp" alt="Скриншот первого сайта — блок целей и достижений">
+                            </button>
+                        </div>
+                        <div class="project-num">ПРОЕКТ 01 · ПРАКТИКА №1</div>
+                        <h4>Мой первый сайт</h4>
+                        <p>
+                            Персональный одностраничный сайт, с которого началось знакомство с веб-разработкой и работой с ИИ.
+                            Включает навигацию, переключение темы, интерактивные блоки и переработку под портфолио.
+                        </p>
+                        <div class="project-meta"><strong>Чему научился:</strong> формулировать задачу AI, запускать HTML-код, изменять сайт и публиковать его в интернете.</div>
+                        <div class="project-meta"><strong>Что сделал самостоятельно:</strong> изменил содержание, изменил цвета, добавил собственную секцию, проверил мобильную версию и исправил ошибки.</div>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">AI coding assistant</span>
+                            <span class="project-tag">GitHub Pages</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#top">Начало страницы</a>
+                        <a href="https://github.com/your_username/first-site" target="_blank" rel="noopener">Репозиторий</a>
+                    </div>
+                </article>
+
+                <!-- 02 -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="project-shots single">
+                            <button type="button" class="project-shot-btn" data-caption="Flappy Bird: игровой процесс, уровень сложности, счёт и жизни">
+                                <img class="auto-shot" data-candidates="shot3.png,shot3.jpg,screenshot.png.png,screenshot.png,shot3.webp" alt="Скриншот игры Flappy Bird">
+                            </button>
+                        </div>
+                        <div class="project-num">ПРОЕКТ 02 · ПРАКТИКА №2</div>
+                        <h4>Flappy Bird</h4>
+                        <p>
+                            Браузерная игра в стиле Flappy Bird с уровнями сложности (Лёгкий, Средний, Сложный),
+                            счётчиком очков, системой жизней, звуковыми эффектами и бонусами. Изначально простая птичка умела лишь прыгать через препятствие.
+                        </p>
+                        <div class="project-meta"><strong>Что сделал самостоятельно:</strong> поменял все цвета в игре, настроил скорость полёта и падения птицы, отрегулировал количество препятствий, расстояние между ними и их высоту.</div>
+                        <div class="project-meta"><strong>Исправленная ошибка:</strong> игра не запускалась и показывала пустой экран из-за опечатки в слове Game — исправил написание.</div>
+                        <div class="project-meta"><strong>AI и результат:</strong> AI помог создать основу кода, настроить анимации и оформление; понял базовую логику игры.</div>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML</span>
+                            <span class="project-tag">CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">AI Coding</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="demo-btn" data-videos="demo.mp4,demo.mp4.mp4" data-caption="Демо-видео: Flappy Bird">▶ Запустить демо</button>
+                        <a href="https://github.com/your_username/flappy_html_bird" target="_blank" rel="noopener">Исходный код</a>
+                    </div>
+                </article>
+
+                <!-- 03 -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="project-shots single">
+                            <button type="button" class="project-shot-btn" data-caption="Хелпер — Habit RPG: XP, Level, прогресс до следующего уровня, фильтры и список привычек">
+                                <img class="auto-shot" data-candidates="shot4.png,shot4.jpg,screenshot.png,Снимок экрана 2026-10-04 173043.png,shot4.webp" alt="Скриншот трекера привычек Хелпер — Habit RPG">
+                            </button>
+                        </div>
+                        <div class="project-num">ПРОЕКТ 03 · ПРАКТИКА №3</div>
+                        <h4>Хелпер — Habit RPG</h4>
+                        <p>
+                            Минимальный трекер привычек с игровым прогрессом: добавление привычек (1–80 символов), награда +10 XP,
+                            расчёт XP и Level, шкала прогресса до следующего уровня, фильтры «Все / Выполненные / Невыполненные»,
+                            редактирование названия, удаление и сохранение в localStorage.
+                        </p>
+                        <div class="project-meta"><strong>Что сделал самостоятельно:</strong> добавил сохранение в localStorage (ключи <code>habits</code> и <code>xp</code>), фильтр через <code>currentFilter</code>, <code>setFilter()</code> и <code>renderHabits()</code>, а также изменил стиль интерфейса.</div>
+                        <div class="project-meta"><strong>Эксперимент и защита от ошибок:</strong> при подмене <code>habits</code> на битую строку <code>{сломано</code> в <code>loadHabits()</code> срабатывает <code>try/catch</code> — строка копируется в <code>habits_backup</code>, возвращается пустой список и выводится предупреждение в <code>#notice</code> без вызова <code>localStorage.clear()</code>.</div>
+                        <div class="project-meta"><strong>AI и самостоятельный разбор:</strong> ИИ помог собрать каркас HTML/CSS, модель (<code>id</code>, <code>title</code>, <code>xp</code>, <code>done</code>), формулы XP/Level и шаблон <code>renderHabits()</code>; разобрал логику уникального <code>id</code> (время + счётчик), пересчёт XP из состояния привычек и <code>event.stopPropagation()</code> на кнопке удаления.</div>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML / CSS / JS</span>
+                            <span class="project-tag">localStorage</span>
+                            <span class="project-tag">JSON &amp; try/catch</span>
+                            <span class="project-tag">Habit RPG</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="demo-btn" data-videos="demo2.mp4,demo2.mp4.mp4,video_1.mp4" data-caption="Демо-видео: Хелпер — Habit RPG">▶ Запустить демо</button>
+                        <a href="https://github.com/your_username/habit-rpg" target="_blank" rel="noopener">Исходный код</a>
+                    </div>
+                </article>
+
+                <!-- 04 -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="project-shots">
+                            <button type="button" class="project-shot-btn" data-caption="Telegram Smart Tracker: команды /list и /done в Telegram-боте">
+                                <img class="auto-shot" data-candidates="shot5.png,shot5.jpg,screenshot Telegram.png,shot5.webp" alt="Скриншот Telegram-бота Smart Tracker">
+                            </button>
+                            <button type="button" class="project-shot-btn" data-caption="Telegram Smart Tracker: веб-интерфейс в Google Apps Script">
+                                <img class="auto-shot" data-candidates="shot6.png,shot6.jpg,screenshot Web.png,shot6.webp" alt="Скриншот веб-интерфейса Smart Tracker">
+                            </button>
+                        </div>
+                        <div class="project-num">ПРОЕКТ 04 · ПРАКТИКА №4</div>
+                        <h4>Telegram Smart Tracker</h4>
+                        <p>
+                            Облачное приложение для учёта привычек и задач с синхронизацией между веб-сайтом и Telegram-ботом
+                            через Google Apps Script и общую Google Таблицу (листы <code>Habits</code> и <code>Checks</code>), а также экспорт сводки для анализа с ИИ.
+                        </p>
+                        <div class="project-meta"><strong>Команды бота:</strong> <code>/start</code>, <code>/list</code>, <code>/add Название</code>, <code>/done 1</code>, <code>/ai</code>.</div>
+                        <div class="project-meta"><strong>Что сделал самостоятельно:</strong> изменил цвет интерфейса и добавил кнопку смены темы на веб-версии.</div>
+                        <div class="project-meta"><strong>Чему научился:</strong> разделять frontend, backend и хранение данных, работать с Google Apps Script, Google Sheets, Telegram Bot API и webhook.</div>
+                        <div class="project-tags">
+                            <span class="project-tag">Google Apps Script</span>
+                            <span class="project-tag">Google Sheets</span>
+                            <span class="project-tag">Telegram Bot API</span>
+                            <span class="project-tag">HTML / CSS / JS</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="demo-btn" data-videos="demo3.mp4,demo3.mp4.mp4,video_1.mp4" data-caption="Демо-видео: Telegram Smart Tracker">▶ Запустить демо</button>
+                        <button type="button" class="code-btn" data-code-target="smartTrackerCode" data-title="Исходный код: Telegram Smart Tracker — Index.html">Исходный код</button>
+                    </div>
+                </article>
+
+                <!-- 05 -->
+                <article class="project-card reveal">
+                    <div>
+                        <div class="project-shots single">
+                            <button type="button" class="project-shot-btn" data-caption="MovieMatch: подбор фильмов по настроению, компании, рейтингу и году на базе TMDB API">
+                                <img class="auto-shot" data-candidates="shot7.jpg,shot7.png,Снимок экрана 2026-11-30 191514.jpg,shot7.webp" alt="Скриншот приложения MovieMatch">
+                            </button>
+                        </div>
+                        <div class="project-num">ПРОЕКТ 05 · ПРАКТИКА №5</div>
+                        <h4>MovieMatch</h4>
+                        <p>
+                            Веб-приложение на Python и Streamlit для подбора фильмов через TMDB API: выбор настроения, компании
+                            («Один / одна», «Вдвоём», «С семьёй», «С друзьями»), минимального рейтинга и года выпуска, выдача до 3 рекомендаций
+                            с постерами, описаниями и просмотром части сырого JSON-ответа API.
+                        </p>
+                        <div class="project-meta"><strong>Что сделал самостоятельно:</strong> оформил тёмный интерфейс с фиолетовым акцентом и добавил кнопку «🎲 Удиви меня» для случайного выбора фильма из полученных результатов с учётом фильтров.</div>
+                        <div class="project-meta"><strong>Чему научился:</strong> работать с REST API и GET-параметрами, хранить токен <code>TMDB_TOKEN</code> в <code>.env</code> через <code>python-dotenv</code>, разбирать JSON-ответы и обрабатывать сетевые и API-ошибки.</div>
+                        <div class="project-meta"><strong>Ограничения версии:</strong> рекомендации строятся по фильтрам и данным TMDB без машинного обучения, а «Удиви меня» выбирает из текущего списка выдачи.</div>
+                        <div class="project-tags">
+                            <span class="project-tag">Python 3</span>
+                            <span class="project-tag">Streamlit</span>
+                            <span class="project-tag">TMDB REST API</span>
+                            <span class="project-tag">JSON &amp; dotenv</span>
+                        </div>
+                    </div>
+                    <div class="project-actions">
+                        <button type="button" class="demo-btn" data-videos="demo4.mp4,demo4.mp4.mp4,video_1.mp4" data-caption="Демо-видео: MovieMatch">▶ Запустить демо</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 05. МОЙ ПУТЬ ===== -->
+    <section id="journey">
+        <div class="container">
+            <h2 class="section-title">Мой путь за семестр</h2>
+            <p class="section-subtitle">С чего начинал и каких результатов достиг</p>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">ЭТАП 1 · СТАРТ</div>
+                        <h3>Первый сайт с помощью ИИ</h3>
+                        <p>Освоил основы HTML и CSS, научился ставить задачи AI-ассистенту, править стили и проверять мобильную версию.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">ЭТАП 2 · ФРОНТЕНД И ДАННЫЕ</div>
+                        <h3>Flappy Bird и Хелпер — Habit RPG</h3>
+                        <p>Перешёл к логике на JavaScript, настройке физики, фильтрам, редактированию и сохранению состояния в localStorage с обработкой ошибок.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">ЭТАП 3 · ОБЛАКО, БОТЫ И API</div>
+                        <h3>Telegram Smart Tracker и MovieMatch</h3>
+                        <p>Подключил Google Apps Script, Google Sheets, Telegram Bot API и внешний TMDB API, научился синхронизировать сервисы и работать с JSON.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-date">ЭТАП 4 · ФИНАЛ</div>
+                        <h3>Публичное портфолио на GitHub Pages</h3>
+                        <p>Объединил пять проектов в единое портфолио, оформил README.md и подготовил видеопрезентацию.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 06. МОИ СЛЕДУЮЩИЕ ЦЕЛИ ===== -->
+    <section id="goals">
+        <div class="container">
+            <h2 class="section-title">Мои следующие цели</h2>
+            <p class="section-subtitle">Отмечай выполненные пункты — прогресс сохраняется в браузере</p>
+
+            <div class="goals-grid">
+                <div class="goal-card reveal">
+                    <h3>Чек-лист развития</h3>
+                    <label class="goal-check"><input type="checkbox" data-goal="js-deep"><span>Уверенно писать сложную логику на JavaScript</span></label>
+                    <label class="goal-check"><input type="checkbox" data-goal="deploy-bot"><span>Развернуть бота или веб-приложение на сервере</span></label>
+                    <label class="goal-check"><input type="checkbox" data-goal="api-auth"><span>Безопасно работать с API и переменными окружения</span></label>
+                    <label class="goal-check"><input type="checkbox" data-goal="sixth-proj"><span>Собрать шестой проект и добавить карточку в портфолио</span></label>
+
+                    <div class="progress-box">
+                        <div class="progress-top"><span>Выполнено целей</span><span id="goalPercent">0%</span></div>
+                        <div class="skill-track"><div class="skill-fill" id="goalFill" style="width:0"></div></div>
+                    </div>
+                </div>
+
+                <div class="goal-card reveal">
+                    <h3>Что хочу освоить дальше</h3>
+                    <p>
+                        Планирую углубляться в архитектуру приложений, чистый код на JavaScript и Python,
+                        а также публикацию полноценных проектов в интернете.
+                    </p>
+                    <div class="now-list">
+                        <span>JavaScript</span>
+                        <span>Python</span>
+                        <span>Git &amp; GitHub</span>
+                        <span>Работа с API</span>
+                        <span>AI Coding</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 07. МОИ ССЫЛКИ ===== -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Мои ссылки</h2>
+            <p class="section-subtitle">Репозиторий, сайт и контакты (подставь свои актуальные ссылки)</p>
+            <div class="contacts-wrapper">
+                <a href="https://github.com/maks3000as-sek" target="_blank" rel="noopener" class="contact-link">
+                    <span>💻</span> GitHub
+                </a>
+                <a href="https://t.me/your_telegram_username" target="_blank" rel="noopener" class="contact-link">
+                    <span>📱</span> Telegram
+                </a>
+                <a href="https://vk.com/your_vk_id" target="_blank" rel="noopener" class="contact-link">
+                    <span>💬</span> ВКонтакте
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПОДВАЛ ===== -->
+    <footer>
+        <div class="container">
+            © <span id="currentYear">2026</span> <span class="footer-accent">Максим</span> · Portfolio 2.0 (Практическая работа №12)
+            <div class="visit-counter">👀 Открытий в этом браузере: <span id="visitCount">0</span></div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО СКРИНШОТА ===== -->
+    <div class="modal-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр скриншота">
+        <div class="modal-box">
+            <img id="lightboxImg" src="" alt="">
+            <div class="modal-caption">
+                <span id="lightboxCaption"></span>
+                <button type="button" class="modal-close" id="lightboxClose">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ВИДЕОДЕМО ===== -->
+    <div class="modal-overlay" id="videoModal" role="dialog" aria-modal="true" aria-label="Видеодемонстрация проекта">
+        <div class="modal-box">
+            <video id="demoPlayer" controls playsinline></video>
+            <div class="modal-caption">
+                <span id="videoCaption"></span>
+                <button type="button" class="modal-close" id="videoClose">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ИСХОДНОГО КОДА ===== -->
+    <div class="modal-overlay" id="codeModal" role="dialog" aria-modal="true" aria-label="Исходный код проекта">
+        <div class="modal-box">
+            <pre class="code-pre" id="codeViewer"></pre>
+            <div class="modal-caption">
+                <span id="codeTitle"></span>
+                <div class="modal-btns">
+                    <button type="button" class="modal-copy" id="codeCopy">Копировать код</button>
+                    <button type="button" class="modal-close" id="codeClose">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Исходные коды проектов -->
+    <script type="text/plain" id="smartTrackerCode"><!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f4f5f7;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    .add {
+      display: flex;
+      gap: 8px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .habit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .done {
+      text-decoration: line-through;
+      opacity: .5;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>🔥 Smart Tracker</h1>
+    <p id="progress">Загружаем...</p>
+  </div>
+
+  <div class="card add">
+    <input id="habitName" placeholder="Новая привычка или задача">
+    <button onclick="addHabit()">+ Добавить</button>
+  </div>
+
+  <div class="card">
+    <h2>Сегодня</h2>
+    <div id="habits"></div>
+  </div>
+
+  <div class="card">
+    <h2>🤖 Экспорт для AI</h2>
+    <button onclick="makeAIExport()">Подготовить анализ</button>
+    <br><br>
+    <textarea id="aiText" placeholder="Здесь появятся данные для AI"></textarea>
+  </div>
+
+<script>
+
+function loadHabits() {
+  google.script.run
+    .withSuccessHandler(renderHabits)
+    .withFailureHandler(showError)
+    .getHabits();
+}
+
+function renderHabits(habits) {
+  const box = document.getElementById('habits');
+  box.innerHTML = '';
+
+  let completed = 0;
+
+  habits.forEach((habit) => {
+    if (habit.done) completed++;
+
+    const row = document.createElement('div');
+    row.className = 'habit';
+
+    const button = document.createElement('button');
+    button.textContent = habit.done ? '✅' : '⬜';
+
+    button.onclick = () => {
+      google.script.run
+        .withSuccessHandler(renderHabits)
+        .withFailureHandler(showError)
+        .toggleHabit(habit.id);
+    };
+
+    const text = document.createElement('span');
+    text.textContent = habit.name;
+
+    if (habit.done) {
+      text.className = 'done';
+    }
+
+    row.appendChild(button);
+    row.appendChild(text);
+    box.appendChild(row);
+  });
+
+  document.getElementById('progress').textContent =
+    `Сегодня: ${completed} / ${habits.length}`;
+}
+
+function addHabit() {
+  const input = document.getElementById('habitName');
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  google.script.run
+    .withSuccessHandler((habits) => {
+      input.value = '';
+      renderHabits(habits);
+    })
+    .withFailureHandler(showError)
+    .addHabit(name);
+}
+
+function makeAIExport() {
+  google.script.run
+    .withSuccessHandler((text) => {
+      document.getElementById('aiText').value = text;
+    })
+    .withFailureHandler(showError)
+    .exportForAI();
+}
+
+function showError(error) {
+  alert('Ошибка: ' + error.message);
+}
+
+loadHabits();
+
+</script>
+</body>
+</html></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const body = document.body;
+
+            // Автоподбор файла скриншота из списка кандидатов
+            document.querySelectorAll('img.auto-shot').forEach(img => {
+                const raw = img.dataset.candidates || '';
+                const list = raw.split(',').map(s => s.trim()).filter(Boolean);
+                if (!list.length) return;
+                let idx = 0;
+
+                function tryNext() {
+                    if (idx >= list.length) return;
+                    const candidate = list[idx++];
+                    img.onerror = tryNext;
+                    img.src = candidate;
+                }
+                tryNext();
+            });
+
+            // Тема с сохранением
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const themeText = document.getElementById('themeText');
+
+            function applyTheme(isDark) {
+                body.classList.toggle('dark-theme', isDark);
+                if (themeIcon) themeIcon.textContent = isDark ? '☀️' : '🌙';
+                if (themeText) themeText.textContent = isDark ? 'Светлая тема' : 'Тёмная тема';
+            }
+
+            applyTheme(localStorage.getItem('site-theme') === 'dark');
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    const nextDark = !body.classList.contains('dark-theme');
+                    localStorage.setItem('site-theme', nextDark ? 'dark' : 'light');
+                    applyTheme(nextDark);
+                });
+            }
+
+            // Мобильное меню
+            const menuToggle = document.getElementById('menuToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (menuToggle && mainNav) {
+                menuToggle.addEventListener('click', function() {
+                    const isOpen = mainNav.classList.toggle('open');
+                    menuToggle.textContent = isOpen ? '✕' : '☰';
+                });
+
+                mainNav.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        mainNav.classList.remove('open');
+                        menuToggle.textContent = '☰';
+                    });
+                });
+            }
+
+            // Плавное появление элементов и заполнение шкал навыков
+            const revealItems = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        entry.target.querySelectorAll('.skill-fill[data-width]').forEach(fill => {
+                            fill.style.width = fill.dataset.width;
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            revealItems.forEach(item => revealObserver.observe(item));
+
+            // Прогресс целей в localStorage
+            const goalInputs = document.querySelectorAll('[data-goal]');
+            const goalPercent = document.getElementById('goalPercent');
+            const goalFill = document.getElementById('goalFill');
+
+            function updateGoals() {
+                if (!goalInputs.length) return;
+                let completed = 0;
+                goalInputs.forEach(input => {
+                    if (input.checked) completed++;
+                });
+                const percent = Math.round((completed / goalInputs.length) * 100);
+                if (goalPercent) goalPercent.textContent = percent + '%';
+                if (goalFill) goalFill.style.width = percent + '%';
+            }
+
+            goalInputs.forEach(input => {
+                input.checked = localStorage.getItem('goal-' + input.dataset.goal) === 'true';
+                input.addEventListener('change', function() {
+                    localStorage.setItem('goal-' + this.dataset.goal, this.checked);
+                    updateGoals();
+                });
+            });
+            updateGoals();
+
+            // Пасхалка по 5 кликам на логотип
+            const secretLogo = document.getElementById('secretLogo');
+            const secretMessage = document.getElementById('secretMessage');
+            let clicks = 0;
+            let clickTimer;
+
+            if (secretLogo && secretMessage) {
+                secretLogo.addEventListener('click', function() {
+                    clicks++;
+                    clearTimeout(clickTimer);
+                    clickTimer = setTimeout(() => { clicks = 0; }, 1200);
+                    if (clicks >= 5) {
+                        secretMessage.classList.add('show');
+                        clicks = 0;
+                    }
+                });
+            }
+
+            // Просмотр скриншотов в модальном окне
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxClose = document.getElementById('lightboxClose');
+
+            document.querySelectorAll('.project-shot-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const imgEl = this.querySelector('img');
+                    if (!lightbox || !lightboxImg || !imgEl) return;
+                    const currentSrc = imgEl.getAttribute('src');
+                    if (!currentSrc) return;
+                    lightboxImg.src = currentSrc;
+                    lightboxImg.alt = imgEl.getAttribute('alt') || '';
+                    if (lightboxCaption) lightboxCaption.textContent = this.dataset.caption || imgEl.alt || '';
+                    lightbox.classList.add('open');
+                });
+            });
+
+            function closeLightbox() {
+                if (lightbox) lightbox.classList.remove('open');
+            }
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightbox) {
+                lightbox.addEventListener('click', function(e) {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+
+            // Видеодемо по кнопке «Запустить демо»
+            const videoModal = document.getElementById('videoModal');
+            const demoPlayer = document.getElementById('demoPlayer');
+            const videoCaption = document.getElementById('videoCaption');
+            const videoClose = document.getElementById('videoClose');
+
+            function closeVideoModal() {
+                if (demoPlayer) {
+                    demoPlayer.pause();
+                    demoPlayer.removeAttribute('src');
+                    demoPlayer.load();
+                }
+                if (videoModal) videoModal.classList.remove('open');
+            }
+
+            document.querySelectorAll('.demo-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!videoModal || !demoPlayer) return;
+                    const rawList = (this.dataset.videos || '')
+                        .split(',')
+                        .map(s => s.trim())
+                        .filter(Boolean);
+
+                    if (videoCaption) {
+                        videoCaption.textContent = this.dataset.caption || rawList[0] || '';
+                    }
+                    videoModal.classList.add('open');
+
+                    let idx = 0;
+                    function loadCandidate() {
+                        if (idx >= rawList.length) {
+                            if (videoCaption) {
+                                videoCaption.textContent = 'Видеофайл не найден рядом с index.html (' + rawList.join(', ') + ').';
+                            }
+                            return;
+                        }
+                        const candidate = rawList[idx++];
+                        demoPlayer.onerror = function() {
+                            loadCandidate();
+                        };
+                        demoPlayer.onloadeddata = function() {
+                            demoPlayer.onerror = null;
+                            demoPlayer.play().catch(function() {});
+                        };
+                        demoPlayer.src = candidate;
+                        demoPlayer.load();
+                    }
+
+                    loadCandidate();
+                });
+            });
+
+            if (videoClose) videoClose.addEventListener('click', closeVideoModal);
+            if (videoModal) {
+                videoModal.addEventListener('click', function(e) {
+                    if (e.target === videoModal) closeVideoModal();
+                });
+            }
+
+            // Модальное окно просмотра исходного кода
+            const codeModal = document.getElementById('codeModal');
+            const codeViewer = document.getElementById('codeViewer');
+            const codeTitle = document.getElementById('codeTitle');
+            const codeCopy = document.getElementById('codeCopy');
+            const codeClose = document.getElementById('codeClose');
+
+            function closeCodeModal() {
+                if (codeModal) codeModal.classList.remove('open');
+            }
+
+            document.querySelectorAll('.code-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetId = this.dataset.codeTarget;
+                    const srcEl = targetId ? document.getElementById(targetId) : null;
+                    if (!codeModal || !codeViewer || !srcEl) return;
+                    codeViewer.textContent = srcEl.textContent.trim();
+                    if (codeTitle) codeTitle.textContent = this.dataset.title || 'Исходный код';
+                    if (codeCopy) codeCopy.textContent = 'Копировать код';
+                    codeModal.classList.add('open');
+                });
+            });
+
+            if (codeCopy && codeViewer) {
+                codeCopy.addEventListener('click', function() {
+                    navigator.clipboard?.writeText(codeViewer.textContent || '').then(() => {
+                        codeCopy.textContent = 'Скопировано ✓';
+                    }).catch(() => {});
+                });
+            }
+
+            if (codeClose) codeClose.addEventListener('click', closeCodeModal);
+            if (codeModal) {
+                codeModal.addEventListener('click', function(e) {
+                    if (e.target === codeModal) closeCodeModal();
+                });
+            }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    closeVideoModal();
+                    closeCodeModal();
+                }
+            });
+
+            // Счётчик открытий
+            const visits = parseInt(localStorage.getItem('site-visits') || '0', 10) + 1;
+            localStorage.setItem('site-visits', String(visits));
+            const visitCount = document.getElementById('visitCount');
+            if (visitCount) visitCount.textContent = String(visits);
+
+            // Год в подвале
+            const yearEl = document.getElementById('currentYear');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            // Кнопка наверх
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            if (scrollTopBtn) {
+                window.addEventListener('scroll', function() {
+                    scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+                });
+                scrollTopBtn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
